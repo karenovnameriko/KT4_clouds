@@ -278,24 +278,61 @@ API использует JSON-логирование и возвращает и�
 
 ## 11. Скриншоты
 
-Все доказательства сохранены в каталоге `screenshots/`.
+### Сохранение документов в PostgreSQL
 
-| Файл | Что подтверждает |
-|---|---|
-| `01-document-persistence.png` | Сохранение документов |
-| `02-rabbitmq-worker-processing.png` | Асинхронная обработка через RabbitMQ и Worker |
-| `03-api-pod-recovery.png` | Восстановление Pod API |
-| `04-api-health-after-failure.png` | Проверка API после сбоя |
-| `05-postgres-backup-restore.png` | Резервное копирование и восстановление PostgreSQL |
-| `06-prometheus-availability.png` | Метрика доступности в Prometheus |
-| `07-prometheus-latency-p95.png` | Метрика задержки p95 |
-| `08-grafana-dashboard.png` | Панель мониторинга Grafana |
-| `09-alertmanager-notification.png` | Получение уведомления Alertmanager |
-| `10-rbac-positive-negative.png` | Положительные и отрицательные проверки RBAC |
-| `11-runtime-security-deny.png` | Проверка ограничений контейнеров |
-| `12-database-timeout.png` | Тайм-аут при блокировке таблицы |
-| `13-database-recovery.png` | Восстановление после снятия блокировки |
-| `14-trace-correlation.png` | Корреляция API, RabbitMQ и Worker |
+![Сохранение документов в PostgreSQL](screenshots/01-document-persistence.png)
+
+### Асинхронная обработка через RabbitMQ и Worker
+
+![Асинхронная обработка через RabbitMQ и Worker](screenshots/02-rabbitmq-worker-processing.png)
+
+### Восстановление Pod API
+
+![Восстановление Pod API](screenshots/03-api-pod-recovery.png)
+
+### Проверка API после сбоя
+
+![Проверка API после сбоя](screenshots/04-api-health-after-failure.png)
+
+### Резервное копирование и восстановление PostgreSQL
+
+![Резервное копирование и восстановление PostgreSQL](screenshots/05-postgres-backup-restore.png)
+
+### Метрика доступности в Prometheus
+
+![Метрика доступности в Prometheus](screenshots/06-prometheus-availability.png)
+
+### Метрика задержки p95
+
+![Метрика задержки p95](screenshots/07-prometheus-latency-p95.png)
+
+### Панель мониторинга Grafana
+
+![Панель мониторинга Grafana](screenshots/08-grafana-dashboard.png)
+
+### Получение уведомления Alertmanager
+
+![Получение уведомления Alertmanager](screenshots/09-alertmanager-notification.png)
+
+### Положительные и отрицательные проверки RBAC
+
+![Положительные и отрицательные проверки RBAC](screenshots/10-rbac-positive-negative.png)
+
+### Проверка ограничений безопасности контейнеров
+
+![Проверка ограничений безопасности контейнеров](screenshots/11-runtime-security-deny.png)
+
+### Тайм-аут при блокировке таблицы PostgreSQL
+
+![Тайм-аут при блокировке таблицы PostgreSQL](screenshots/12-database-timeout.png)
+
+### Восстановление после снятия блокировки
+
+![Восстановление после снятия блокировки](screenshots/13-database-recovery.png)
+
+### Корреляция запросов API, RabbitMQ и Worker
+
+![Корреляция запросов API, RabbitMQ и Worker](screenshots/14-trace-correlation.png)
 
 ## 12. Заключение
 
