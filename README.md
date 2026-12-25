@@ -97,10 +97,13 @@
 - После снятия блокировки endpoint `/health` вернул HTTP 200.
 - Ранее сохранённый документ снова успешно получался через API.
 
-Доказательства:
+**Тайм-аут при блокировке PostgreSQL:**
 
-- `screenshots/12-database-timeout.png`
-- `screenshots/13-database-recovery.png`
+![Тайм-аут PostgreSQL](screenshots/12-database-timeout.png)
+
+**Восстановление после снятия блокировки:**
+
+![Восстановление PostgreSQL](screenshots/13-database-recovery.png)
 
 Проверка демонстрирует ограничение времени отказа и восстановление после временной проблемы с базой данных. Она не доказывает высокую доступность самой PostgreSQL.
 
@@ -145,11 +148,13 @@ Prometheus использует обнаружение Pod через Kubernetes
 - частоту запросов;
 - долю серверных ошибок 5xx.
 
-Доказательства:
+**Метрики Prometheus и панель Grafana:**
 
-- `screenshots/06-prometheus-availability.png`
-- `screenshots/07-prometheus-latency-p95.png`
-- `screenshots/08-grafana-dashboard.png`
+![Доступность в Prometheus](screenshots/06-prometheus-availability.png)
+
+![Задержка p95](screenshots/07-prometheus-latency-p95.png)
+
+![Панель Grafana](screenshots/08-grafana-dashboard.png)
 
 ### Оповещения и инструкции
 
@@ -170,9 +175,9 @@ Alertmanager отправляет уведомления локальному we
 - `docs/runbooks/high-error-rate.md`
 - `docs/runbooks/high-latency.md`
 
-Доказательство:
+**Получение уведомления Alertmanager:**
 
-- `screenshots/09-alertmanager-notification.png`
+![Уведомление Alertmanager](screenshots/09-alertmanager-notification.png)
 
 ## 7. Корреляция запросов и логирование
 
@@ -189,9 +194,9 @@ API использует JSON-логирование и возвращает и�
 - Worker обновил одну запись в базе данных.
 - Последующий GET-запрос вернул HTTP 200 и статус `Processed`.
 
-Доказательство:
+**Корреляция запросов API, RabbitMQ и Worker:**
 
-- `screenshots/14-trace-correlation.png`
+![Корреляция API, RabbitMQ и Worker](screenshots/14-trace-correlation.png)
 
 **Ограничение:** реализована корреляция по идентификатору запроса через асинхронную обработку. Полная распределённая трассировка OpenTelemetry со span-контекстом не реализована.
 
@@ -209,9 +214,9 @@ API использует JSON-логирование и возвращает и�
 | Получение Secrets в `kt4-reliability` | Запрещено |
 | Получение списка Pod в `kube-system` | Запрещено |
 
-Доказательство:
+**Проверки Kubernetes RBAC:**
 
-- `screenshots/10-rbac-positive-negative.png`
+![Положительные и отрицательные проверки RBAC](screenshots/10-rbac-positive-negative.png)
 
 ### Безопасность контейнеров
 
@@ -229,9 +234,9 @@ API использует JSON-логирование и возвращает и�
 
 Выполнена негативная проверка: попытка создать файл в `/root` внутри контейнеров завершилась ошибкой `Permission denied`.
 
-Доказательство:
+**Проверка безопасности контейнеров:**
 
-- `screenshots/11-runtime-security-deny.png`
+![Ограничения безопасности контейнеров](screenshots/11-runtime-security-deny.png)
 
 ### Секреты и ограничения безопасности
 
