@@ -1,0 +1,59 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: alert-receiver
+  namespace: kt4-reliability
+data:
+  server.py: |
+    from http.server import BaseHTTPRequestHandler, HTTPServer
+    class Handler(BaseHTTPRequestHandler):
+        def do_POST(self):
+            length = int(self.headers.get("Content-Length", 0))
+            body = self.rfile.read(length)
+            print("ALERT RECEIVED:", body.decode(), flush=True)
+            self.send_response(200)
+            self.end_headers()
+            self.wfile.write(b"ok")
+    HTTPServer(("0.0.0.0", 8080), Handler).serve_forever()
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: alert-receiver
+  namespace: kt4-reliability
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: alert-receiver
+  template:
+    metadata:
+      labels:
+        app: alert-receiver
+    spec:
+      containers:
+        - name: receiver
+          image: 172.18.0.3:5000/kt4-webhook:local
+          imagePullPolicy: IfNotPresent
+          command: ["python", "/app/server.py"]
+          ports:
+            - containerPort: 8080
+          volumeMounts:
+            - name: code
+              mountPath: /app
+      volumes:
+        - name: code
+          configMap:
+            name: alert-receiver
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: alert-receiver
+  namespace: kt4-reliability
+spec:
+  selector:
+    app: alert-receiver
+  ports:
+    - port: 8080
+      targetPort: 8080

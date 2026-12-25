@@ -1,0 +1,11 @@
+FROM mcr.microsoft.com/dotnet/sdk:10.0 AS build
+WORKDIR /src
+COPY src/Kt4Demo.Worker/Kt4Demo.Worker.csproj src/Kt4Demo.Worker/
+RUN dotnet restore src/Kt4Demo.Worker/Kt4Demo.Worker.csproj
+COPY src/Kt4Demo.Worker/ src/Kt4Demo.Worker/
+RUN dotnet publish src/Kt4Demo.Worker/Kt4Demo.Worker.csproj -c Release -o /app/publish --no-restore
+
+FROM mcr.microsoft.com/dotnet/runtime:10.0
+WORKDIR /app
+COPY --from=build /app/publish .
+ENTRYPOINT ["dotnet", "Kt4Demo.Worker.dll"]

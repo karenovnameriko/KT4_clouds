@@ -1,0 +1,19 @@
+gitlabUrl: http://gitlab.cicd.svc.cluster.local
+
+rbac:
+  create: true
+
+serviceAccount:
+  create: true
+
+runners:
+  secret: gitlab-runner-secret-v4
+  tags: "kubernetes"
+  runUntagged: true
+  locked: true
+  config: |
+    [[runners]]
+      [runners.kubernetes]
+        namespace = "cicd"
+        image = "alpine"
+        service_account = "gitlab-runner"

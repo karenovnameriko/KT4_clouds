@@ -1,0 +1,6 @@
+@Kt3Demo.Api_HostAddress = http://localhost:5038
+
+GET {{Kt3Demo.Api_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

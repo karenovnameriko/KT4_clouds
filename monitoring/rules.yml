@@ -1,0 +1,75 @@
+groups:
+  - name: campusboard-slo
+    interval: 30s
+    rules:
+      - record: campusboard:availability:ratio30d
+        expr: |
+          sum(increase(http_requests_received_total{job="kt4-api",endpoint=~"/api/documents.*",code=~"2..|3.."}[30d]))
+          /
+          clamp_min(sum(increase(http_requests_received_total{job="kt4-api",endpoint=~"/api/documents.*",code!~"4.."}[30d])), 1)
+
+      - record: campusboard:latency:p95
+        expr: |
+          histogram_quantile(0.95,
+            sum by (le) (
+              rate(http_request_duration_seconds_bucket{job="kt4-api",endpoint=~"/api/documents.*"}[5m])
+            )
+          )
+
+      - alert: CampusBoardHighErrorRate
+        expr: |
+          sum(rate(http_requests_received_total{job="kt4-api",endpoint=~"/api/documents.*",code=~"5.."}[5m]))
+          /
+          clamp_min(sum(rate(http_requests_received_total{job="kt4-api",endpoint=~"/api/documents.*"}[5m])), 0.001)
+          > 0.05
+        for: 2m
+        labels:
+          severity: critical
+          owner: platform
+        annotations:
+          summary: "CampusBoard API error rate is above 5%"
+          description: "More than 5% of document API requests failed for 2 minutes. Runbook: docs/runbooks/high-error-rate.md"
+
+      - alert: CampusBoardHighLatency
+        expr: campusboard:latency:p95 > 0.5
+        for: 5m
+        labels:
+          severity: warning
+          owner: platform
+        annotations:
+          summary: "CampusBoard API p95 latency exceeds 500ms"
+          description: "Document API latency is above SLO. Runbook: docs/runbooks/high-latency.md"
+
+      - alert: CampusBoardApiDown
+        expr: up{job="kt4-api"} == 0
+        for: 1m
+        labels:
+          severity: critical
+          owner: platform
+        annotations:
+          summary: "Prometheus cannot scrape CampusBoard API"
+          description: "API metrics endpoint is unavailable. Runbook: docs/runbooks/api-down.md"
+
+  - name: campusboard-fast-burn
+    interval: 30s
+    rules:
+      - alert: CampusBoardFastBurn
+        expr: |
+          (
+            sum(rate(http_requests_received_total{job="kt4-api",endpoint=~"/api/documents.*",code=~"5.."}[5m]))
+            /
+            clamp_min(sum(rate(http_requests_received_total{job="kt4-api",endpoint=~"/api/documents.*"}[5m])), 0.001)
+          ) > 0.144
+          and
+          (
+            sum(rate(http_requests_received_total{job="kt4-api",endpoint=~"/api/documents.*",code=~"5.."}[1h]))
+            /
+            clamp_min(sum(rate(http_requests_received_total{job="kt4-api",endpoint=~"/api/documents.*"}[1h])), 0.001)
+          ) > 0.144
+        for: 1m
+        labels:
+          severity: critical
+          owner: platform
+        annotations:
+          summary: "CampusBoard error budget is burning rapidly"
+          description: "Error ratio exceeds 14.4%, above the 14.4x burn threshold. Runbook: docs/runbooks/high-error-rate.md"
